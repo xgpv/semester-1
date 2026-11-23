@@ -6,10 +6,26 @@
 
 
 -- To see all the tables in a database
-.tables
+--.tables
 
 -- To see the attributes belonging to each table
-.schema customers
+--.schema customers
 
 -- And to see a count of the total number of tuples
 SELECT COUNT(*) as Cardinality FROM customers; 
+
+SELECT COUNT(*) as Cardinality FROM drivers;
+
+SELECT COUNT(*) as Cardinality FROM menu_items; 
+
+SELECT COUNT(*) as Cardinality FROM order_items;
+
+SELECT COUNT(*) as Cardinality FROM orders; 
+
+SELECT COUNT(*) as Cardinality FROM restaurants;
+
+SELECT COUNT(*) as Cardinality FROM reviews; 
+
+.schema order_items
+
+-- the reason this has the highest cardinality is because it has references to two other tables, order_id and item_id
