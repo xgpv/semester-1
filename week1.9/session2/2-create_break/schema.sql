@@ -65,3 +65,21 @@ CREATE TABLE reviews (
     comment    TEXT,                      -- optional, may be NULL
     FOREIGN KEY (order_id) REFERENCES orders(order_id)
 );
+
+
+
+
+-- a) It will not be allowed, as primary key breaks entity integrity.
+-- Error message: Error near line __: UNIQUE constraint failed: ____
+
+-- b) It will not be allowed, as there is a distinct constraint that it cannot be null.
+-- Error message: Error near line 22: NOT NULL constraint failed: customers.email
+
+-- c) It will show an error message, as you have referenced a key that does not exist
+-- Error message:  FOREIGN KEY constraint failed
+
+-- d)
+-- Error message: 
+
+-- e)
+-- Error message: 
