@@ -5,9 +5,10 @@ SELECT name, cuisine FROM restaurants GROUP BY cuisine;
 SELECT restaurant_id, COUNT(*) as total_menu_item FROM menu_items GROUP BY restaurant_id;
 
 -- 3. What is the average menu item price at each restaurant?
-SELECT name FROM restaurants, ROUND(AVG(price), 2) FROM menu_items ORDER BY name;
+SELECT restaurant_id, ROUND(AVG(price), 2) FROM menu_items GROUP BY restaurant_id;
 
 -- 4. Which restaurant offers the most menu items?
+
 -- 5. How many orders are there of each status?
 -- 6. How many orders has each driver delivered? Look at the first row of the results: what does a NULL driver_id
 -- mean?
