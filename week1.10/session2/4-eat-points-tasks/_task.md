@@ -5,8 +5,20 @@ Eat Points has been running for a few weeks, and the ops manager wants a review 
 Use the standard `leeds_eats.db` with the loyalty tables (`loyalty_accounts`, `rewards`, `reward_transactions`). Save your queries in `eat_points.sql` and write any text answers in comments (`-- `).
 
 1. List the rewards that cost 300 points or fewer, cheapest first.
+╭───────────────┬─────────────╮
+│     name      │ points_cost │
+╞═══════════════╪═════════════╡
+│ Free delivery │         200 │
+│ £2 off        │         250 │
+│ Free drink    │         300 │
+╰───────────────┴─────────────╯
 
 2. How many loyalty accounts were created in November 2026?
+╭──────────╮
+│ COUNT(*) │
+╞══════════╡
+│       10 │
+╰──────────╯
 
 3. Leeds Eats is adding a new reward: *Free garlic bread*, costing 150 points, for bronze members and above. Add it.
 
