@@ -27,7 +27,10 @@ Restaurants want to trim their menus. Which menu items have never been ordered, 
 
 Thanks!
 
----
+--- SELECT m.restaurant_id, m.name FROM menu_items m LEFT JOIN  order_items o ON m.item_id = o.item_id WHERE o.order_id IS NULL;
+
+--- SELECT m.restaurant_id, m.name FROM menu_items m WHERE m.item_id NOT IN (    SELECT o.item_id    FROM order_items o);
+
 
 ### Email 2
 
@@ -40,7 +43,9 @@ We want to send a "How was your food?" reminder. Which orders don't have a revie
 
 Thanks!
 
----
+--- SELECT o.order_id, o.customer_id FROM orders o LEFT JOIN eviews r ON o.order_id=r.order_id WHERE r.review_id IS NULL;
+
+--- SELECT o.order_id, o.customer_id FROM orders o WHERE o.order_id NOT IN(    SELECT r.order_id    FROM reviews r);
 
 ### Email 3
 
