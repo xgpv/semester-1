@@ -11,7 +11,20 @@ def list_drivers(conn):
 
     Shows each driver's ID, name, vehicle and phone number, sorted by name.
     """
-    print("Not written yet.")
+    query = "SELECT * FROM drivers ORDER BY name;"
+
+    drivers = conn.execute(query).fetchall()
+
+    if not drivers:
+        print('There are no drivers.')
+        return
+
+    print(f'There are {len(drivers)} driver(s), listed in alphabetical name order as follows:')
+    print(f'       Name        ID    Vehicle   Phone Number\n  ______________    __   _______   ____________')
+
+    for id, name, vehicle, pnum in drivers:
+        print(f'{name:>15}   {id:>4}   {vehicle:>7}   {pnum}')
+
 
 
 def driver_workload(conn):

@@ -21,4 +21,6 @@
 PRAGMA foreign_keys = ON;
 
 -- Write your own below, test them out, then put them in your python!
+SELECT * FROM drivers ORDER BY name;
+
 
