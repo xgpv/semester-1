@@ -21,6 +21,5 @@
 PRAGMA foreign_keys = ON;
 
 -- Write your own below, test them out, then put them in your python!
-SELECT * FROM drivers ORDER BY name;
-
+SELECT d.driver_id, d.name, COUNT(o.order_id) AS deliveries FROM drivers d LEFT JOIN orders o ON o.driver_id = d.driver_id AND o.status = 'delivered' GROUP BY d.driver_id, d.name ORDER BY deliveries ASC;
 

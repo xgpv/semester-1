@@ -20,7 +20,7 @@ def list_drivers(conn):
         return
 
     print(f'There are {len(drivers)} driver(s), listed in alphabetical name order as follows:')
-    print(f'       Name        ID    Vehicle   Phone Number\n  ______________    __   _______   ____________')
+    print(f'       Name         ID   Vehicle   Phone Number\n  _____________     __   _______   ____________')
 
     for id, name, vehicle, pnum in drivers:
         print(f'{name:>15}   {id:>4}   {vehicle:>7}   {pnum}')
@@ -33,7 +33,19 @@ def driver_workload(conn):
     Every driver appears, including drivers with no deliveries, who show 0.
     Lowest first, so HR can spot who isn't getting work.
     """
-    print("Not written yet.")
+    query = "SELECT d.driver_id, d.name, COUNT(o.order_id) AS deliveries FROM drivers d LEFT JOIN orders o ON o.driver_id = d.driver_id AND o.status = 'delivered' GROUP BY d.driver_id, d.name ORDER BY deliveries ASC;"
+
+    drivers = conn.execute(query).fetchall()
+
+    if not drivers:
+        print('There are no drivers.')
+        return
+    
+    print(f'There are {len(drivers)} driver(s), listed in ascending order of successful deliveries:')
+    print(f'       Name         ID   Deliveries\n  _____________     __   __________')
+
+    for id, name, dnum in drivers:
+            print(f'{name:>15}   {id:>4}  {dnum:>11}')
 
 
 def add_driver(conn):
